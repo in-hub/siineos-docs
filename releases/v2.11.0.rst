@@ -1,0 +1,90 @@
+SIINEOS 2.11.0
+===============
+
+* Release date: 2026-12-XX
+* `Standard update bundle download for ARMHF <https://download.inhub.de/siineos/updates/siineos-standard-armhf-update-v2.11.0.raucb>`_
+* `Standard update bundle download for ARM64 <https://download.inhub.de/siineos/updates/siineos-standard-arm64-update-v2.11.0.raucb>`_
+
+New features / major changes
+----------------------------
+
+- Added backup and restore of system settings, app settings and data and the time series database, e.g. for replacing a device (new page *System → Backups*)
+- Added management tokens granting remote management systems such as the SIINEOS Device Manager long-term access without storing user credentials (new page *System → Device management*)
+- Added CAN bus support
+- Added CANopen node support
+- Added integrated OPC UA server as I/O endpoint allowing fine-grained control over which objects are how published, superseding the former OPC UA server app
+- New OPC UA server supports encrypted connections (security policies Basic256Sha256, Aes128Sha256RsaOaep and Aes256Sha256RsaPss), verification of client certificates as well as anonymous, username/password and user certificate authentication
+- Revised CSV export of time series data with chunked processing, progress display and cancellation support for large data sets
+- Retention period for VictoriaMetrics time series is now configurable
+- Migrated all SMAC components from legacy JSON-RPC API to modern HTTP API
+- Switched from session tokens to refresh/access token pattern for better security, compatibility and user experience
+- Modbus client now suports block reads for registers with common sampling interval
+- Added bit masking step to the signal processing of I/O signals and I/O connections
+
+Improvements
+------------
+
+- Improved LED and button control for HUB Signal devices (LED control modes, support for 6 buttons, button events are ignored for disabled I/O units/signals)
+- Improved *Performance* page by showing CPU cores with distinct colors and fixing the legend layout for devices with many cores
+- Improved loading performance of Modbus client I/O units with many I/O signals
+- Added output signal for controlling the CAN power supply of HUB-GM200 devices
+- Devices with Wifi networking only fall back to access point if client connection fails on boot
+- System journal is now only accessible for system administrators via the authenticated HTTP API instead of the anonymously readable system bus
+- CSV export file names now contain the start and end date of the exported time range
+- Large CSV exports are now streamed immediately instead of after the whole export has been processed
+- InGraf app no longer installs Grafana from the Internet automatically and the *Update Grafana* button has been removed
+- Cloud of Things connector app now allows deleting its configuration and gained compatibility updates
+- Modbus client I/O signals for coils and discrete inputs are now always of data type *Boolean* and I/O signals for input registers and discrete inputs are always readable
+- Modbus client reads overlapping registers (e.g. multiple bits of the same register) with a single request
+- Modbus client with TCP packet flow optimization *Half-duplex* now also queues write requests
+- Modbus client writes the current values of all output signals again after (re)connecting to the device
+- Modbus client I/O units now report an error if requests fail or are rejected by the device (e.g. due to invalid register addresses)
+- Modbus client I/O signals with data type *Boolean* can access a single bit (0–15) of input and holding registers; bits are written via *Mask Write Register* (function code 22) so that adjacent bits are preserved
+- Added tooltips explaining the byte and register order settings of Modbus client I/O signals
+- Uploading a system update is rejected while another upload or installation is in progress
+- The green communication LED of HUB-SE100, HUB-SE400 and HUB-SI100 devices indicates Wi-Fi traffic by default
+- OPC UA client I/O units accept certificates and private keys in PEM as well as DER format; private keys are uploaded as files like certificates (unencrypted keys only). Private keys of existing OPC UA client I/O units are migrated automatically
+
+Bugfixes
+--------
+
+- Delay VictoriaMetrics service start until system clock is synchronized / loaded from RTC to fix data loss due to VictoriaMetrics aggressive cleanup mechanism
+- Fixed issue where MQTT subscriptions were lost on interrupted Websocket connetions
+- Fixed potentially lost events when detecting low-level GPIO edges with high frequencies
+- Improved GPIO error handling
+- Fixed parameter mapping of digital frequencies for HUB-VM102 I/O units
+- Fixed configuration loading for dynamically created I/O signals (e.g. HUB Signal buttons and LEDs)
+- Fixed potentially lost IO-Link device parameter writes when I/O signals are recreated due to configuration changes
+- Fixed I/O signals with data type *String* not being displayed as is in the I/O signals list
+- Fixed app trace control on the app configuration page
+- Fixed initial automatic time synchronization on the *Date & time* configuration page
+- Fixed user sessions becoming invalid after changing the system date/time
+- Fixed SIINEOS license validity check where any license with a product name starting with "SIINEOS" was considered valid
+- Fixed several issues with the CSV export of time series data (missing rows, aggregations, cancellation, cleanup of export jobs which are never downloaded)
+- Fixed crash of Cloud of Things connector app
+- Fixed output values of I/O signals being reset when editing any I/O signal of the same I/O unit
+- Fixed Modbus client I/O units writing all output signals to the device again when editing, adding or removing any I/O signal
+- Fixed Modbus client I/O signals with data type *String* not overwriting remaining characters of previous longer strings
+- Fixed Modbus client I/O signals with 8 bit data types evaluating the wrong byte of the register
+- Fixed Modbus server register values not being updated if a client writes multiple registers with a single request
+
+Miscellaneous changes
+---------------------
+
+- The OPC UA server app is deprecated and will be removed with SIINEOS 3. Please migrate to the integrated OPC UA server I/O endpoint.
+- The per-signal *Custom Modbus ID* setting of Modbus client I/O signals has been removed. All I/O signals now use the Modbus ID of their I/O unit. Please add a separate Modbus client I/O unit for each additional device ID.
+- Public access to VictoriaMetrics service is now readonly
+
+Components
+----------
+
+- Bootloader 2024.04.2 (not installed/updated automatically)
+- Linux Kernel 6.18.67
+- Docker 29.10.1 / containerd 2.4.2
+- FreeTDS 1.5.18
+- InCore 2.11.0
+- Qt 5.15.19 with SQLite 3.54.1
+- open62541 1.4.22-1
+- RAUC 1.15.2
+- VictoriaMetrics 1.158.0
+- WebApp Engine 2.11.0
