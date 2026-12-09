@@ -55,6 +55,16 @@ Bugfixes
 - Fixed parameter mapping of digital frequencies for HUB-VM102 I/O units
 - Fixed configuration loading for dynamically created I/O signals (e.g. HUB Signal buttons and LEDs)
 - Fixed potentially lost IO-Link device parameter writes when I/O signals are recreated due to configuration changes
+- Fixed numeric IO-Link process data and parameter values being lost if the IO-Link master responds with content type *application/json*
+- Fixed network errors of IO-Link masters not being reported as I/O unit error
+- Fixed IO-Link I/O unit errors not being reset after recovery with polling intervals below one second
+- Fixed IO-Link devices being reported offline for several seconds whenever the port list of the IO-Link master changed
+- Fixed IO-Link string parameters being truncated at bit offsets within records and containing the padding characters of unused octets
+- Fixed errors in IO-Link I/O units for ports in digital I/O mode and for responses without value
+- Fixed IO-Link process data I/O signals still using the data type of a previously selected device parameter
+- Fixed the search filter of the IO-Link device parameters not matching parameter titles
+- Fixed IODD import accumulating the parameters of all IODDs imported in the same dialog
+- Fixed IODD import ignoring offsets without gradient and not recognizing process data of basic data types referenced via *DatatypeRef*
 - Fixed I/O signals with data type *String* not being displayed as is in the I/O signals list
 - Fixed app trace control on the app configuration page
 - Fixed initial automatic time synchronization on the *Date & time* configuration page
@@ -67,6 +77,9 @@ Bugfixes
 - Fixed Modbus client I/O signals with data type *String* not overwriting remaining characters of previous longer strings
 - Fixed Modbus client I/O signals with 8 bit data types evaluating the wrong byte of the register
 - Fixed Modbus server register values not being updated if a client writes multiple registers with a single request
+- Fixed I/O signals with signed 64 bit data types reading negative values off by one and writing -1 as 0
+- Fixed OPC UA client I/O units raising an error when writing output values without connection
+- Fixed OPC UA client I/O units attempting to connect every 5 seconds without server URL, even when disabled
 
 Miscellaneous changes
 ---------------------
